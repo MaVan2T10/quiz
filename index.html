@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do you know about me?</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe066, #ffd166);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      padding: 16px;
+      font-size: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .big {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    img {
+      width: 70%;
+      max-width: 250px;
+      margin: 20px 0 10px 0;
+    }
+
+    #gifText {
+      margin-top: 15px;
+    }
+
+    .shake {
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+  <h1 id="title">Do you know about me?</h1>
+  <p id="question"></p>
+  <img id="gif" style="display:none;">
+  <p id="gifText"></p>
+  <div class="answers" id="answers"></div>
+</div>
+
+<script>
+let step = 0;
+
+const app = document.getElementById("app");
+const q = document.getElementById("question");
+const a = document.getElementById("answers");
+const gif = document.getElementById("gif");
+const gifText = document.getElementById("gifText");
+const title = document.getElementById("title");
+
+// NEW GIF for all non-final steps
+const gifLink = "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGxoeXdqbW0xamRyeGE3aXp4MnM3ZmVneGUxNWF4Mmw0eG4zdTlwbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/kNpNw0eB1w4qDYA7hS/giphy.gif";
+
+function setGif(url) {
+  gif.style.display = "block";
+  gif.src = url;
+}
+
+function triggerConfetti() {
+  confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+}
+
+function shake() {
+  app.classList.add("shake");
+  setTimeout(() => app.classList.remove("shake"), 300);
+}
+
+function renderStep() {
+
+  if (step === 0) {
+    title.innerText = "Do you know about me?";
+    q.innerHTML = `<div class="big">Welcome 👀</div>`;
+    gif.style.display = "none";
+    gifText.innerText = "";
+    a.innerHTML = `<button id="startBtn">Start</button>`;
+    return;
+  }
+
+  if (step === 1) {
+    q.innerText = "When's my birthday?";
+    setGif(gifLink);
+    a.innerHTML = `
+      <button data-correct="false">Nov 13</button>
+      <button data-correct="false">Oct 24</button>
+      <button data-correct="false">June 12</button>
+      <button data-correct="true">Oct 28</button>
+    `;
+  }
+
+  else if (step === 2) {
+    q.innerText = "Who do I spend most of my time with?";
+    setGif(gifLink);
+    a.innerHTML = `
+      <button data-correct="false">Villamor</button>
+      <button data-correct="true">You ❤️</button>
+      <button data-correct="false">Nalda</button>
+      <button data-correct="false">Alfonso</button>
+    `;
+  }
+
+  else if (step === 3) {
+    q.innerText = "I have the most fun when I'm with?";
+    setGif(gifLink);
+    a.innerHTML = `
+      <button data-correct="false">Nalda</button>
+      <button data-correct="false">Alfonso</button>
+      <button data-correct="true">You ❤️</button>
+      <button data-correct="false">Villamor</button>
+    `;
+  }
+
+  else if (step === 4) {
+    q.innerText = "If making this was a mistake, will you please just forget about this?";
+    setGif(gifLink);
+    a.innerHTML = `
+      <button data-correct="true">Yes</button>
+      <button data-correct="true">Yes</button>
+    `;
+  }
+
+  else if (step === 5) {
+    gif.style.display = "none";
+    gifText.innerText = "";
+
+    q.innerHTML = `
+      <div style="text-align:justify; line-height:1.7; font-size:15px; padding:10px; max-height:300px; overflow-y:auto;">
+If writing this was a mistake then so be it, I cant hold my self back anymore nor can I keep hiding this feeling. Whenever I'm with ____ I'm the happiest I've been, and when _____ not there I notice my self looking on distance thinking of ____. At first it was subtle and was something I can overlook, the thought of liking ____ never even crossed my mind. But the more frequent its become the harder it is to deny. I never wanted to acknowledge this, and wanted keep it to my self till it fades away, but the more time I spend with _____ the the farther I see my self getting over _____. I tried my best to keep cool about it, trying multiple ways to divert my self from thinking this way till now. I've come to the realization that I regretted so many things in life, but not this one, I dont want to remember this in the future and regret that I never told ____ what I truly feel, I dont want to waste my time till its too late anymore.
+
+<br><br>
+
+no matter what happens after this I will never regret this moment, and never regret feeling this way.
+      </div>
+    `;
+
+    a.innerHTML = `<button id="finalBtn">Final Question</button>`;
+    return;
+  }
+
+  else if (step === 6) {
+    setGif(gifLink);
+    q.innerText = "Who was this message for?";
+    a.innerHTML = `<button data-correct="true">You ❤️</button>`;
+  }
+
+  else if (step === 7) {
+    triggerConfetti();
+
+    q.innerHTML = `<div class="big">APRIL FOOLS!!</div>`;
+
+    gif.style.display = "block";
+    gif.src = "https://media.tenor.com/va9DD3PF0wdAAAAC/cat.gif";
+
+    gifText.innerHTML = `
+      <div style="
+        margin-top: 15px;
+        text-align: justify;
+        line-height: 1.8;
+        font-size: 15px;
+        padding: 0 15px;
+        font-weight: 500;
+      ">
+        Ulul ! asa ka !
+      </div>
+    `;
+
+    a.innerHTML = "";
+  }
+}
+
+// Event delegation
+app.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  if (btn.id === "startBtn") {
+    step = 1;
+    renderStep();
+    return;
+  }
+
+  if (btn.id === "finalBtn") {
+    step++;
+    renderStep();
+    return;
+  }
+
+  if (btn.dataset.correct !== undefined) {
+    if (btn.dataset.correct === "true") {
+      triggerConfetti();
+      step++;
+      renderStep();
+    } else {
+      shake();
+    }
+  }
+});
+
+renderStep();
+</script>
+
+</body>
+</html>
